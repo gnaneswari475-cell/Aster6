@@ -1,0 +1,8 @@
+ultralytics
+opencv-python
+fastapi
+uvicorn
+python-multipart
+requests
+numpy
+inference-sdk

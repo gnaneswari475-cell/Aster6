@@ -1,0 +1,16 @@
+venv/
+plateenv/
+__pycache__/
+*.pyc
+*.db
+*.mp4
+*.avi
+*.mov
+uploaded_videos/
+.env
+runs/
+*.pt
+*.jpg
+*.jpeg
+*.png
+data/
