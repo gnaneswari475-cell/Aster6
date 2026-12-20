@@ -1,305 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIH Road Monitoring Dashboard</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#1f2937}
-.header{background:#1f2937;color:white;padding:22px;text-align:center}
-.header h1{margin:0;font-size:30px}.header p{margin:8px 0 0;color:#d1d5db}
-.status-bar{background:white;padding:10px 25px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between}
-.status{color:#16a34a;font-weight:bold}
-.upload-section,.section,.card{background:white;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.upload-section{margin:20px;padding:20px}.upload-section h2{margin-top:0}
-.upload-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-input[type=file]{padding:10px;border:1px solid #d1d5db;border-radius:6px;background:#f9fafb}
-button{background:#2563eb;color:white;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;font-size:14px}
-button:disabled{background:#9ca3af;cursor:not-allowed}
-#videoStatus{margin-top:18px;display:none;padding:18px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe}
-.status-title{font-size:18px;font-weight:bold;margin-bottom:12px}
-.progress-container{width:100%;height:22px;background:#e5e7eb;border-radius:12px;overflow:hidden;margin:12px 0}
-.progress-bar{height:100%;width:0;background:#2563eb;transition:width .5s ease}
-.progress-info{display:flex;justify-content:space-between;font-weight:bold;margin-bottom:8px}
-.processing-detail{color:#4b5563;margin-top:6px}
-.success-status{background:#f0fdf4!important;border:1px solid #86efac!important}
-.error-status{background:#fef2f2!important;border:1px solid #fecaca!important}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;padding:0 20px 20px}
-.card{padding:20px;text-align:center}.card h2{margin:0;font-size:30px}.card p{margin:8px 0 0;color:#6b7280}
-.high{border-top:5px solid #dc2626}.medium{border-top:5px solid #f59e0b}.low{border-top:5px solid #16a34a}
-.container{margin:0 20px 30px}.section{padding:15px;margin-bottom:20px}
-.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
-.section-header h2{margin:0}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
-.filter-btn{background:#e5e7eb;color:#374151;border-radius:20px;padding:9px 16px}.filter-btn.active{background:#2563eb;color:white}
-#searchInput{padding:9px 12px;border:1px solid #9ca3af;border-radius:6px;width:200px}
-#map{height:550px;width:100%;border-radius:8px}
-.legend{display:flex;gap:20px;margin-top:12px;flex-wrap:wrap}.legend-item{display:flex;align-items:center;gap:6px}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}.red{background:#dc2626}.orange{background:#f59e0b}.green{background:#16a34a}.blue{background:#2563eb}
-.table-container{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:#1f2937;color:white;padding:12px;text-align:left}td{padding:11px;border-bottom:1px solid #e5e7eb}
-.badge{padding:5px 10px;border-radius:15px;font-size:12px;font-weight:bold}
-.badge-high{background:#fee2e2;color:#b91c1c}.badge-medium{background:#fef3c7;color:#b45309}.badge-low{background:#dcfce7;color:#15803d}
-.notice{padding:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;margin-bottom:12px}
-.empty{padding:20px;text-align:center;color:#6b7280}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.stats{grid-template-columns:1fr}#searchInput{width:100%}.status-bar{flex-direction:column;gap:5px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aster6 2.0 – Road Intelligence Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-<div class="header"><h1>SIH Road Monitoring Dashboard</h1><p>AI-Based Pothole Detection & Monitoring System</p></div>
-<div class="status-bar"><div class="status">● System Connected</div><div>Last updated: <span id="lastUpdated">--</span></div></div>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">A6</div>
+        <div>
+          <div class="brand-name">Aster6 <span class="version-badge">2.0</span></div>
+          <div class="brand-sub">Road Intelligence</div>
+        </div>
+      </div>
 
-<div class="upload-section">
-<h2>🎥 Upload Road Video</h2>
-<p>Upload a recorded road video to detect potholes, road-region vehicles and pedestrian safety conditions using AI.</p>
-<div class="upload-box">
-<input type="file" id="videoInput" accept="video/*">
-<button id="processButton" onclick="processVideo()">Process Video</button>
-</div>
-<div id="videoStatus"></div>
-</div>
+      <div class="nav-label">MONITORING</div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-section="overview">Overview</a>
+        <a href="#" class="nav-item" data-section="video">Video Monitoring</a>
+        <a href="#" class="nav-item" data-section="map">Road Risk Map</a>
+        <a href="#" class="nav-item" data-section="history">Detection History</a>
+        <a href="#" class="nav-item" data-section="analytics">Traffic Analytics</a>
+        <a href="#" class="nav-item" data-section="authority">Authority Dashboard</a>
+      </nav>
 
-<div class="stats">
-<div class="card"><h2 id="vehicles">0</h2><p>Road Vehicles</p></div>
-<div class="card"><h2 id="pedestrians">0</h2><p>Pedestrians Detected</p></div>
-<div class="card"><h2 id="pedestrianAlerts">0</h2><p>Safety Alerts</p></div>
-<div class="card"><h2 id="licensePlates">0</h2><p>Verified Plates</p></div>
-<div class="card"><h2 id="trafficDensity">LOW</h2><p>Traffic Density</p></div>
-<div class="card"><h2 id="total">0</h2><p>Total Potholes</p></div>
-<div class="card high"><h2 id="high">0</h2><p>High Severity</p></div>
-<div class="card medium"><h2 id="medium">0</h2><p>Medium Severity</p></div>
-<div class="card low"><h2 id="low">0</h2><p>Low Severity</p></div>
-<div class="card"><h2 id="average">0%</h2><p>Average Confidence</p></div>
-</div>
+      <div class="sidebar-footer">
+        <div class="health-label">SYSTEM HEALTH</div>
+        <div id="api-status-badge" class="status-pill status-connected">
+          <span class="dot"></span> API Connected (Mock)
+        </div>
+      </div>
+    </aside>
 
-<div class="container">
-<div class="section">
-<div class="section-header"><h2>🗺️ Detected Potholes</h2><button onclick="loadPotholes()">Refresh</button></div>
-<div class="filters">
-<button class="filter-btn active" onclick="setFilter('ALL',this)">All</button>
-<button class="filter-btn" onclick="setFilter('HIGH',this)">High</button>
-<button class="filter-btn" onclick="setFilter('MEDIUM',this)">Medium</button>
-<button class="filter-btn" onclick="setFilter('LOW',this)">Low</button>
-<input type="text" id="searchInput" placeholder="Search ID / location..." oninput="applyFilters()">
-</div>
-<div id="map"></div>
-<div class="legend">
-<div class="legend-item"><span class="dot red"></span>High Severity</div>
-<div class="legend-item"><span class="dot orange"></span>Medium Severity</div>
-<div class="legend-item"><span class="dot green"></span>Low Severity</div>
-<div class="legend-item"><span class="dot blue"></span>Detected Route</div>
-</div>
-</div>
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div>
+          <div class="title-row">
+            <h1>Road Intelligence Overview</h1>
+            <span id="data-mode-badge" class="sample-badge">Sample Data</span>
+          </div>
+          <p class="subtitle">6 districts · <span id="subtitle-count">0</span> hazards in the selected range · Updated just now</p>
+        </div>
 
-<div class="section">
-<div class="section-header"><h2>🚘 Vehicle Identification</h2><button onclick="loadPlates()">Refresh</button></div>
-<div class="notice">Verified plates are displayed only after a dedicated license-plate detector finds a plate and OCR confirms a valid Indian registration format. Generic OCR on vehicle images is disabled.</div>
-<div class="table-container">
-<table><thead><tr><th>Plate</th><th>Vehicle</th><th>Confidence</th><th>Latitude</th><th>Longitude</th><th>Detected At</th></tr></thead><tbody id="plateTable"></tbody></table>
-</div>
-</div>
+        <div class="header-actions">
+          <input type="text" id="global-search" class="search-input" placeholder="Search hazards, locations, or IDs..." />
+          <select id="severity-filter" class="select-input">
+            <option value="ALL">Severity: All</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+          <button id="upload-btn" class="btn-primary">+ Upload Video</button>
+        </div>
+      </header>
 
-<div class="section">
-<div class="section-header"><h2>📋 Recent Detections</h2></div>
-<div class="table-container">
-<table><thead><tr><th>ID</th><th>Confidence</th><th>Severity</th><th>Latitude</th><th>Longitude</th><th>Detected At</th></tr></thead><tbody id="detectionTable"></tbody></table>
-</div>
-</div>
-</div>
+      <!-- KPI Cards (2 rows x 4 cols) -->
+      <section class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Total Detected Hazards</span>
+            <span class="kpi-icon amber">!</span>
+          </div>
+          <div class="kpi-value" id="kpi-total-hazards">--</div>
+          <div class="kpi-sub positive">+12.4% vs. prior 7 days</div>
+        </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const map=L.map("map").setView([13.201,77.709],14);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri'
-}).addTo(map);
-let routeLayer=L.layerGroup().addTo(map);
-let markerLayer=L.layerGroup().addTo(map);
-let allPotholes=[];
-let currentFilter="ALL";
-let statusTimer=null;
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">High-Risk Road Segments</span>
+            <span class="badge badge-high">High</span>
+          </div>
+          <div class="kpi-value" id="kpi-high-risk">--</div>
+          <div class="kpi-sub">Across 6 districts · 3.1% of network</div>
+        </div>
 
-function getSeverity(p){
-    if(p.confidence>=.8)return" HIGH".trim();
-    if(p.confidence>=.6)return" MEDIUM".trim();
-    return" LOW".trim();
-}
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Medium-Risk Road Segments</span>
+            <span class="badge badge-medium">Medium</span>
+          </div>
+          <div class="kpi-value" id="kpi-medium-risk">--</div>
+          <div class="kpi-sub">Scheduled for weekly review</div>
+        </div>
 
-function setFilter(filter,button){
-    currentFilter=filter;
-    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
-    button.classList.add("active");
-    applyFilters();
-}
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Low-Risk Road Segments</span>
+            <span class="badge badge-low">Low</span>
+          </div>
+          <div class="kpi-value" id="kpi-low-risk">--</div>
+          <div class="kpi-sub">Stable vs. prior 7 days</div>
+        </div>
 
-function applyFilters(){
-    const search=document.getElementById("searchInput").value.toLowerCase().trim();
-    const filtered=allPotholes.filter(p=>{
-        const severity=getSeverity(p);
-        const matchesSeverity=currentFilter==="ALL"||severity===currentFilter;
-        const searchable=`${p.id} ${p.latitude} ${p.longitude}`.toLowerCase();
-        return matchesSeverity&&searchable.includes(search);
-    });
-    displayPotholes(filtered);
-}
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Total Vehicles Detected</span>
+            <span class="kpi-icon blue">V</span>
+          </div>
+          <div class="kpi-value" id="kpi-vehicles">--</div>
+          <div class="kpi-sub positive">+6.8% vs. prior 7 days</div>
+        </div>
 
-function displayPotholes(data){
-    markerLayer.clearLayers();
-    routeLayer.clearLayers();
-    const table=document.getElementById("detectionTable");
-    table.innerHTML="";
-    const routePoints=[];
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Pedestrians Detected</span>
+            <span class="kpi-icon gray">P</span>
+          </div>
+          <div class="kpi-value" id="kpi-pedestrians">--</div>
+          <div class="kpi-sub">412 inside marked crossing zones</div>
+        </div>
 
-    if(data.length===0){
-        table.innerHTML='<tr><td colspan="6" class="empty">No pothole detections for the current filter.</td></tr>';
-        return;
-    }
+        <div class="card kpi-card alert-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Pedestrian Safety Alerts</span>
+            <span class="badge badge-solid-red">Action needed</span>
+          </div>
+          <div class="kpi-value text-red" id="kpi-alerts">--</div>
+          <div class="kpi-sub">9 unresolved · 3 critical</div>
+        </div>
 
-    data.forEach(p=>{
-        const severity=getSeverity(p);
-        const markerColor=severity==="HIGH"?"#dc2626":severity==="MEDIUM"?"#f59e0b":"#16a34a";
-        const marker=L.circleMarker([p.latitude,p.longitude],{radius:9,fillColor:markerColor,color:"white",weight:2,opacity:1,fillOpacity:.9}).addTo(markerLayer);
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Current Traffic Density</span>
+            <span class="kpi-icon gray">T</span>
+          </div>
+          <div class="kpi-value" id="kpi-density">--</div>
+          <div class="density-bar">
+            <span class="filled"></span>
+            <span class="filled"></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="kpi-sub">Peak expected around 17:30</div>
+        </div>
+      </section>
 
-        routePoints.push([p.latitude,p.longitude]);
+      <!-- Middle Split: Map + Quick Analytics -->
+      <section class="split-grid">
+        <div class="card map-card">
+          <div class="card-header">
+            <div>
+              <h2>Road Risk Map</h2>
+              <p class="card-sub">Hazard markers across monitored segments · <span id="map-source-note">Sample data</span></p>
+            </div>
+            <div class="map-filters">
+              <button class="chip active" data-map-filter="ALL">All</button>
+              <button class="chip" data-map-filter="HIGH">High</button>
+              <button class="chip" data-map-filter="MEDIUM">Medium</button>
+              <button class="chip" data-map-filter="LOW">Low</button>
+            </div>
+          </div>
+          <div id="risk-map" class="map-container"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot high"></i> High (70–100)</span>
+            <span><i class="legend-dot medium"></i> Medium (40–69)</span>
+            <span><i class="legend-dot low"></i> Low (0–39)</span>
+          </div>
+        </div>
 
-        marker.bindPopup(`<div style="min-width:220px;font-family:Arial"><h3>Pothole #${p.id}</h3><b>Severity:</b> ${severity}<br><br><b>Confidence:</b> ${(p.confidence*100).toFixed(1)}%<br><br><b>Latitude:</b> ${Number(p.latitude).toFixed(6)}<br><b>Longitude:</b> ${Number(p.longitude).toFixed(6)}<br><br><b>Detected:</b> ${p.timestamp}</div>`);
+        <div class="card analytics-card">
+          <div class="card-header">
+            <div>
+              <h2>Traffic &amp; Hazard Quick Analytics</h2>
+              <p class="card-sub">Last 7 days · Sample data</p>
+            </div>
+            <span class="pill-neutral" id="vehicle-total-pill">-- vehicles</span>
+          </div>
 
-        const badgeClass=severity==="HIGH"?"badge badge-high":severity==="MEDIUM"?"badge badge-medium":"badge badge-low";
-        const row=document.createElement("tr");
-        row.innerHTML=`<td>${p.id}</td><td>${(p.confidence*100).toFixed(1)}%</td><td><span class="${badgeClass}">${severity}</span></td><td>${Number(p.latitude).toFixed(6)}</td><td>${Number(p.longitude).toFixed(6)}</td><td>${p.timestamp}</td>`;
-        table.appendChild(row);
-    });
+          <h3 class="mini-heading">Vehicle Categories</h3>
+          <div id="vehicle-bars" class="bar-chart"></div>
 
-    if(routePoints.length>1)L.polyline(routePoints,{color:"#2563eb",weight:4,dashArray:"8,8"}).addTo(routeLayer);
-}
+          <h3 class="mini-heading" style="margin-top: 24px;">Hazard Distribution by Severity</h3>
+          <div class="severity-summary">
+            <div class="donut-wrap">
+              <canvas id="severityChart" width="140" height="140"></canvas>
+            </div>
+            <div class="severity-stats" id="severity-breakdown"></div>
+          </div>
+        </div>
+      </section>
 
-function updateTrafficCards(data){
-    document.getElementById("vehicles").innerText=data.vehicles||0;
-    document.getElementById("pedestrians").innerText=data.pedestrians||0;
-    document.getElementById("pedestrianAlerts").innerText=data.pedestrian_alerts||0;
-    document.getElementById("licensePlates").innerText=data.license_plates||0;
-    document.getElementById("trafficDensity").innerText=data.traffic_density||"LOW";
-}
+      <!-- Recent Detection History Table -->
+      <section class="card table-card">
+        <div class="card-header">
+          <div>
+            <h2>Recent Detection History</h2>
+            <p class="card-sub">Showing <span id="table-count">0</span> detections matching current filters</p>
+          </div>
+          <div class="table-actions">
+            <input type="text" id="table-search" class="search-input small" placeholder="Search detections..." />
+            <button id="export-btn" class="btn-outline">Export CSV</button>
+          </div>
+        </div>
 
-function loadTrafficStatus(){
-    fetch("http://127.0.0.1:8000/traffic-status").then(r=>r.json()).then(updateTrafficCards).catch(()=>{});
-}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>HAZARD ID</th>
+                <th>HAZARD TYPE</th>
+                <th>DETECTION CONFIDENCE</th>
+                <th>PHYSICAL SEVERITY</th>
+                <th>RISK SCORE</th>
+                <th>COORDINATES</th>
+                <th>SOURCE</th>
+                <th>TIMESTAMP</th>
+                <th>REPORT STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="hazards-tbody"></tbody>
+          </table>
+        </div>
+      </section>
 
-function loadPotholes(){
-    fetch("http://127.0.0.1:8000/potholes").then(r=>r.json()).then(data=>{
-        allPotholes=data;
-        document.getElementById("total").innerText=data.length;
-        let high=0,medium=0,low=0,total=0;
-        data.forEach(p=>{
-            const s=getSeverity(p);
-            total+=Number(p.confidence);
-            if(s==="HIGH")high++;else if(s==="MEDIUM")medium++;else low++;
-        });
-        document.getElementById("high").innerText=high;
-        document.getElementById("medium").innerText=medium;
-        document.getElementById("low").innerText=low;
-        document.getElementById("average").innerText=data.length?Math.round(total/data.length*100)+"%":"0%";
-        applyFilters();
-        document.getElementById("lastUpdated").innerText=new Date().toLocaleTimeString();
-    }).catch(()=>{document.getElementById("lastUpdated").innerText="Backend unavailable";});
-}
+      <footer class="app-footer">
+        Aster6 2.0 · Road Intelligence Platform · Sample data for development preview
+      </footer>
+    </main>
+  </div>
 
-function showProcessingStatus(data){
-    const status=document.getElementById("videoStatus");
-    status.style.display="block";
-    status.className="";
-    status.innerHTML=`<div class="status-title">🤖 AI Video Processing</div><div><b>${data.filename}</b></div><div class="progress-container"><div class="progress-bar" style="width:${data.progress||0}%"></div></div><div class="progress-info"><span>${data.progress||0}%</span><span>${data.detections||0} potholes detected</span></div><div class="processing-detail">Frames Processed: <b>${data.processed_frames||0}</b> / <b>${data.total_frames||0}</b></div><div class="processing-detail">🚗 Road Vehicles: <b>${data.vehicles||0}</b> | Cars: <b>${data.cars||0}</b> | Motorcycles: <b>${data.motorcycles||0}</b> | Buses: <b>${data.buses||0}</b> | Trucks: <b>${data.trucks||0}</b></div><div class="processing-detail">🚦 Traffic Density: <b>${data.traffic_density||"LOW"}</b></div><div class="processing-detail">👤 Pedestrians: <b>${data.pedestrians||0}</b> | ⚠️ Safety Alerts: <b>${data.pedestrian_alerts||0}</b></div><div class="processing-detail">🔢 Verified License Plates: <b>${data.license_plates||0}</b></div><div class="processing-detail">🔄 ${data.message||""}</div>`;
-}
+  <!-- Upload Modal (hooked to POST /upload-video) -->
+  <div id="upload-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Upload Road Video</h3>
+        <button id="close-modal" class="btn-icon">&times;</button>
+      </div>
+      <p class="card-sub">Select a recorded road video to send to the backend AI pipeline.</p>
+      <input type="file" id="video-file-input" accept="video/mp4,video/mov,video/avi" class="file-input" />
+      <div id="upload-status" class="upload-status"></div>
+      <div class="modal-actions">
+        <button id="cancel-upload" class="btn-outline">Cancel</button>
+        <button id="start-upload-btn" class="btn-primary">Upload &amp; Analyze</button>
+      </div>
+    </div>
+  </div>
 
-function loadPlates(){
-    fetch("http://127.0.0.1:8000/plates").then(r=>r.json()).then(data=>{
-        const table=document.getElementById("plateTable");
-        table.innerHTML="";
-        if(data.length===0){
-            table.innerHTML='<tr><td colspan="6" class="empty">No verified license plates detected.</td></tr>';
-            return;
-        }
-        data.forEach(p=>{
-            const row=document.createElement("tr");
-            row.innerHTML=`<td><b>${p.plate_text}</b></td><td>${p.vehicle_type}</td><td>${(Number(p.confidence)*100).toFixed(1)}%</td><td>${Number(p.latitude).toFixed(6)}</td><td>${Number(p.longitude).toFixed(6)}</td><td>${p.timestamp}</td>`;
-            table.appendChild(row);
-        });
-    }).catch(()=>{});
-}
-
-function checkProcessingStatus(){
-    fetch("http://127.0.0.1:8000/processing-status").then(r=>r.json()).then(data=>{
-        const button=document.getElementById("processButton");
-        const status=document.getElementById("videoStatus");
-
-        if(data.status==="uploading"||data.status==="processing"){
-            button.disabled=true;
-            button.innerText="AI Processing...";
-            showProcessingStatus(data);
-        }else if(data.status==="completed"){
-            if(statusTimer){clearInterval(statusTimer);statusTimer=null;}
-            button.disabled=false;
-            button.innerText="Process Video";
-            status.style.display="block";
-            status.className="success-status";
-            status.innerHTML=`<div class="status-title">✅ AI Processing Completed</div><div>Video: <b>${data.filename}</b></div><div class="processing-detail">Frames Processed: <b>${data.processed_frames}</b></div><div class="processing-detail">Potholes Detected: <b>${data.detections}</b></div><div class="processing-detail">🚗 Road Vehicles: <b>${data.vehicles||0}</b></div><div class="processing-detail">🚦 Traffic Density: <b>${data.traffic_density||"LOW"}</b></div><div class="processing-detail">🚗 Cars: <b>${data.cars||0}</b> | 🏍️ Motorcycles: <b>${data.motorcycles||0}</b> | 🚌 Buses: <b>${data.buses||0}</b> | 🚚 Trucks: <b>${data.trucks||0}</b></div><div class="processing-detail">👤 Pedestrians: <b>${data.pedestrians||0}</b> | ⚠️ Safety Alerts: <b>${data.pedestrian_alerts||0}</b></div><div class="processing-detail">🔢 Verified License Plates: <b>${data.license_plates||0}</b></div><div class="processing-detail">✅ Dashboard updated successfully.</div>`;
-            loadPotholes();
-            loadPlates();
-            loadTrafficStatus();
-        }else if(data.status==="error"){
-            if(statusTimer){clearInterval(statusTimer);statusTimer=null;}
-            button.disabled=false;
-            button.innerText="Process Video";
-            status.style.display="block";
-            status.className="error-status";
-            status.innerHTML=`<div class="status-title">❌ AI Processing Failed</div><div>${data.message}</div>`;
-        }
-    }).catch(()=>{});
-}
-
-function startStatusChecking(){
-    if(statusTimer)clearInterval(statusTimer);
-    statusTimer=setInterval(checkProcessingStatus,1000);
-    checkProcessingStatus();
-}
-
-function processVideo(){
-    const input=document.getElementById("videoInput");
-    const button=document.getElementById("processButton");
-    const status=document.getElementById("videoStatus");
-
-    if(input.files.length===0){
-        status.style.display="block";
-        status.className="error-status";
-        status.innerHTML="❌ Please select a video first.";
-        return;
-    }
-
-    const formData=new FormData();
-    formData.append("file",input.files[0]);
-    button.disabled=true;
-    button.innerText="Uploading...";
-    status.style.display="block";
-    status.className="";
-    status.innerHTML=`<div class="status-title">📤 Uploading Video</div><div><b>${input.files[0].name}</b></div><div class="processing-detail">Please wait while the video is uploaded...</div>`;
-
-    fetch("http://127.0.0.1:8000/upload-video",{method:"POST",body:formData}).then(r=>{
-        if(r.status===409)return r.json().then(d=>{throw new Error(d.message)});
-        if(!r.ok)throw new Error("Video upload failed");
-        return r.json();
-    }).then(()=>startStatusChecking()).catch(e=>{
-        button.disabled=false;
-        button.innerText="Process Video";
-        status.className="error-status";
-        status.innerHTML=`<div class="status-title">❌ Upload Failed</div><div>${e.message}</div>`;
-    });
-}
-
-loadPotholes();
-loadTrafficStatus();
-loadPlates();
-checkProcessingStatus();
-</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
