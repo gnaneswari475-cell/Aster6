@@ -86,6 +86,43 @@ def init_db():
             updated_at TEXT
         );
 
+                CREATE TABLE IF NOT EXISTS ai_processing_batches (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source_video TEXT NOT NULL,
+            total_frames INTEGER NOT NULL,
+            total_detections INTEGER NOT NULL,
+            unique_hazards INTEGER NOT NULL,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS ai_hazard_records (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            batch_id INTEGER NOT NULL,
+            tracker_id INTEGER NOT NULL,
+            hazard_type TEXT NOT NULL,
+            detection_confidence REAL NOT NULL,
+            severity TEXT NOT NULL,
+            dominant_severity TEXT NOT NULL,
+            severity_observations TEXT NOT NULL,
+            first_detected_frame INTEGER NOT NULL,
+            last_detected_frame INTEGER NOT NULL,
+            latitude REAL,
+            longitude REAL,
+            location_source TEXT NOT NULL DEFAULT 'unavailable',
+
+            FOREIGN KEY (batch_id)
+                REFERENCES ai_processing_batches(id)
+                ON DELETE CASCADE,
+
+            UNIQUE (batch_id, tracker_id)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_ai_hazards_batch
+        ON ai_hazard_records(batch_id);
+
+        CREATE INDEX IF NOT EXISTS idx_ai_hazards_severity
+        ON ai_hazard_records(severity);
+
         CREATE INDEX IF NOT EXISTS idx_hazards_detected_at
         ON hazards(detected_at);
 
