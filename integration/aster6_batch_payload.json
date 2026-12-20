@@ -1,0 +1,1882 @@
+{
+    "source_video": "pothole.mp4",
+    "processing_metadata": {
+        "total_frames": 692,
+        "total_detections": 1859,
+        "unique_hazards": 104
+    },
+    "hazards": [
+        {
+            "tracker_id": 1,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.7854,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 24,
+                "HIGH": 3,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 0,
+            "last_detected_frame": 27,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 2,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.7444,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 9,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 0,
+            "last_detected_frame": 10,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 3,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3785,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 6,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 0,
+            "last_detected_frame": 24,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 4,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3468,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 0,
+            "last_detected_frame": 0,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 5,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6979,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 31,
+                "MEDIUM": 35,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 0,
+            "last_detected_frame": 65,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 6,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.359,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 11,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 0,
+            "last_detected_frame": 19,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 8,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.728,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 42,
+                "MEDIUM": 21,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 5,
+            "last_detected_frame": 70,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 12,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3446,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 9,
+            "last_detected_frame": 9,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 16,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4689,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 28,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 12,
+            "last_detected_frame": 41,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 23,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3765,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 11,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 15,
+            "last_detected_frame": 32,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 24,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.58,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 40,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 18,
+            "last_detected_frame": 60,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 28,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3678,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 22,
+            "last_detected_frame": 23,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 31,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3833,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 3,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 24,
+            "last_detected_frame": 26,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 35,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.341,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 4,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 30,
+            "last_detected_frame": 34,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 40,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6812,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 42,
+                "MEDIUM": 20,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 33,
+            "last_detected_frame": 96,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 43,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4302,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 35,
+            "last_detected_frame": 35,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 52,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.2981,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 3,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 39,
+            "last_detected_frame": 42,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 59,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6761,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 10,
+                "MEDIUM": 19,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 45,
+            "last_detected_frame": 73,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 62,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4068,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 48,
+            "last_detected_frame": 48,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 65,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5429,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 49,
+            "last_detected_frame": 50,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 77,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5647,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 20,
+                "MEDIUM": 35,
+                "HIGH": 15,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 56,
+            "last_detected_frame": 130,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 80,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5254,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 5,
+                "MEDIUM": 36,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 59,
+            "last_detected_frame": 105,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 86,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5138,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 0,
+                "HIGH": 6,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 63,
+            "last_detected_frame": 72,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 94,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4355,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 3,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 73,
+            "last_detected_frame": 75,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 106,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.604,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 27,
+                "MEDIUM": 28,
+                "HIGH": 6,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 89,
+            "last_detected_frame": 149,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 109,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.32,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 93,
+            "last_detected_frame": 96,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 124,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5196,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 102,
+            "last_detected_frame": 102,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 128,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4837,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 103,
+            "last_detected_frame": 106,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 133,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4912,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 6,
+                "MEDIUM": 10,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 105,
+            "last_detected_frame": 125,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 140,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3672,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 106,
+            "last_detected_frame": 106,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 149,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5484,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 109,
+            "last_detected_frame": 109,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 154,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5828,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 15,
+                "MEDIUM": 15,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 112,
+            "last_detected_frame": 141,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 157,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4408,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 3,
+                "MEDIUM": 16,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 113,
+            "last_detected_frame": 137,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 158,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5258,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 114,
+            "last_detected_frame": 114,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 159,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.481,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 0,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 114,
+            "last_detected_frame": 114,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 162,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3846,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 14,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 116,
+            "last_detected_frame": 145,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 165,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3583,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 119,
+            "last_detected_frame": 120,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 167,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6187,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 22,
+                "MEDIUM": 28,
+                "HIGH": 19,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 121,
+            "last_detected_frame": 191,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 169,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4111,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 3,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 123,
+            "last_detected_frame": 126,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 187,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4569,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 3,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 143,
+            "last_detected_frame": 146,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 202,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.629,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 24,
+                "MEDIUM": 27,
+                "HIGH": 23,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 150,
+            "last_detected_frame": 226,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 205,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6051,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 5,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 152,
+            "last_detected_frame": 158,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 206,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4996,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 152,
+            "last_detected_frame": 152,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 213,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4559,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 156,
+            "last_detected_frame": 156,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 221,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.497,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 12,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 160,
+            "last_detected_frame": 173,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 234,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5371,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 20,
+                "MEDIUM": 11,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 170,
+            "last_detected_frame": 202,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 237,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4383,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 172,
+            "last_detected_frame": 173,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 241,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3303,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 0,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 173,
+            "last_detected_frame": 173,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 246,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6681,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 22,
+                "MEDIUM": 32,
+                "HIGH": 22,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 177,
+            "last_detected_frame": 253,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 252,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3406,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 0,
+                "HIGH": 1,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 190,
+            "last_detected_frame": 190,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 254,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6194,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 10,
+                "HIGH": 10,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 192,
+            "last_detected_frame": 212,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 258,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6539,
+            "severity": "HIGH",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 51,
+                "MEDIUM": 27,
+                "HIGH": 12,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 196,
+            "last_detected_frame": 286,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 265,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6231,
+            "severity": "HIGH",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 24,
+                "MEDIUM": 22,
+                "HIGH": 10,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 205,
+            "last_detected_frame": 266,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 268,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.441,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 219,
+            "last_detected_frame": 219,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 273,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4159,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 3,
+                "MEDIUM": 5,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 243,
+            "last_detected_frame": 256,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 277,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4676,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 8,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 245,
+            "last_detected_frame": 255,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 279,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3684,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 6,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 251,
+            "last_detected_frame": 259,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 292,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.618,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 269,
+            "last_detected_frame": 269,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 303,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5345,
+            "severity": "HIGH",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 26,
+                "MEDIUM": 21,
+                "HIGH": 20,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 288,
+            "last_detected_frame": 363,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 306,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4962,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 20,
+                "HIGH": 3,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 290,
+            "last_detected_frame": 316,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 317,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4394,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 296,
+            "last_detected_frame": 296,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 325,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5388,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 17,
+                "MEDIUM": 20,
+                "HIGH": 5,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 300,
+            "last_detected_frame": 341,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 333,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4987,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 9,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 305,
+            "last_detected_frame": 333,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 336,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4885,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 5,
+                "MEDIUM": 6,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 308,
+            "last_detected_frame": 320,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 366,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5862,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 342,
+            "last_detected_frame": 343,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 368,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4655,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 343,
+            "last_detected_frame": 343,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 370,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3349,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 345,
+            "last_detected_frame": 346,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 377,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5201,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 14,
+                "HIGH": 5,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 352,
+            "last_detected_frame": 370,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 384,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4881,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 382,
+            "last_detected_frame": 383,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 392,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3784,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 7,
+                "MEDIUM": 9,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 400,
+            "last_detected_frame": 428,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 398,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4254,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 422,
+            "last_detected_frame": 422,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 399,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4685,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 422,
+            "last_detected_frame": 422,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 404,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4553,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 428,
+            "last_detected_frame": 432,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 409,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4734,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 435,
+            "last_detected_frame": 436,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 415,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4172,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 438,
+            "last_detected_frame": 439,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 427,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.378,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 443,
+            "last_detected_frame": 443,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 439,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5448,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 25,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 448,
+            "last_detected_frame": 476,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 440,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4619,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 9,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 448,
+            "last_detected_frame": 456,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 443,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6565,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 13,
+                "MEDIUM": 24,
+                "HIGH": 7,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 449,
+            "last_detected_frame": 492,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 453,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4487,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 14,
+                "MEDIUM": 6,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 463,
+            "last_detected_frame": 491,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 459,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5707,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 11,
+                "MEDIUM": 10,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 468,
+            "last_detected_frame": 490,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 469,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4635,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 17,
+                "HIGH": 17,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 476,
+            "last_detected_frame": 520,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 491,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4475,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 9,
+                "MEDIUM": 17,
+                "HIGH": 2,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 515,
+            "last_detected_frame": 543,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 501,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.7175,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 23,
+                "HIGH": 8,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 525,
+            "last_detected_frame": 560,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 511,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3882,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 7,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 533,
+            "last_detected_frame": 539,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 517,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.583,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 541,
+            "last_detected_frame": 541,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 524,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3952,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 567,
+            "last_detected_frame": 570,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 527,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6018,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 10,
+                "MEDIUM": 8,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 569,
+            "last_detected_frame": 586,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 528,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4399,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 570,
+            "last_detected_frame": 570,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 529,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6502,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 11,
+                "MEDIUM": 32,
+                "HIGH": 15,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 572,
+            "last_detected_frame": 629,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 533,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5429,
+            "severity": "HIGH",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 34,
+                "MEDIUM": 16,
+                "HIGH": 7,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 575,
+            "last_detected_frame": 632,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 537,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4473,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 578,
+            "last_detected_frame": 578,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 543,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5406,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 9,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 583,
+            "last_detected_frame": 591,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 545,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4296,
+            "severity": "MEDIUM",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 48,
+                "MEDIUM": 8,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 595,
+            "last_detected_frame": 656,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 558,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4857,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 613,
+            "last_detected_frame": 613,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 561,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3378,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 2,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 621,
+            "last_detected_frame": 622,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 567,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6213,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 7,
+                "MEDIUM": 16,
+                "HIGH": 8,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 630,
+            "last_detected_frame": 660,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 570,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4622,
+            "severity": "HIGH",
+            "dominant_severity": "HIGH",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 4,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 631,
+            "last_detected_frame": 637,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 571,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.3866,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 1,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 632,
+            "last_detected_frame": 632,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 574,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4365,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 2,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 635,
+            "last_detected_frame": 636,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 578,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5568,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 0,
+                "MEDIUM": 1,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 638,
+            "last_detected_frame": 638,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 593,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.6109,
+            "severity": "HIGH",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 8,
+                "MEDIUM": 17,
+                "HIGH": 2,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 652,
+            "last_detected_frame": 679,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 600,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.5922,
+            "severity": "MEDIUM",
+            "dominant_severity": "MEDIUM",
+            "severity_observations": {
+                "LOW": 4,
+                "MEDIUM": 13,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 670,
+            "last_detected_frame": 686,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        },
+        {
+            "tracker_id": 606,
+            "hazard_type": "pothole",
+            "detection_confidence": 0.4062,
+            "severity": "LOW",
+            "dominant_severity": "LOW",
+            "severity_observations": {
+                "LOW": 3,
+                "MEDIUM": 0,
+                "HIGH": 0,
+                "UNKNOWN": 0
+            },
+            "first_detected_frame": 689,
+            "last_detected_frame": 691,
+            "latitude": null,
+            "longitude": null,
+            "location_source": "unavailable"
+        }
+    ]
+}
