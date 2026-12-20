@@ -64,33 +64,29 @@
   }
 
   function switchTab(tab) {
-    if (!titles[tab]) return;
+  if (!titles[tab]) return;
 
-    document.querySelectorAll(".nav-item").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.tab === tab
-      );
-    });
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
 
-    document.querySelectorAll(".tab-panel").forEach(panel => {
-      panel.classList.toggle(
-        "active",
-        panel.id === `tab-${tab}`
-      );
-    });
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    const isActive = panel.id === `tab-${tab}`;
+    panel.classList.toggle("active", isActive);
+    panel.hidden = !isActive;
+  });
 
-    $("page-title").textContent = titles[tab];
-    $("sidebar").classList.remove("open");
+  $("page-title").textContent = titles[tab];
+  $("sidebar").classList.remove("open");
 
-    const mapKey = tab === "map" ? "full" : "overview";
+  const mapKey = tab === "map" ? "full" : "overview";
 
-    if (state.maps[mapKey]) {
-      setTimeout(() => {
-        state.maps[mapKey].invalidateSize();
-      }, 120);
-    }
+  if (state.maps[mapKey]) {
+    setTimeout(() => {
+      state.maps[mapKey].invalidateSize();
+    }, 120);
   }
+}
 
   function filteredHazards() {
     const query = state.search.trim().toLowerCase();
