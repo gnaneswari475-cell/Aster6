@@ -13,4 +13,11 @@ runs/
 *.jpg
 *.jpeg
 *.png
+data/# Aster6 local environment
+.venv/
+.pytest_cache/
+data/aster6.db
 data/
+Aster6_Model_Share/
+Aster6_AI_Transfer/
+Aster6_AI_Transfer.zip

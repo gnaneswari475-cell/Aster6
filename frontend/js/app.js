@@ -1,339 +1,627 @@
-﻿let allHazards = [];
-let mapInstance = null;
-let markersLayer = null;
-let currentSeverityFilter = "ALL";
-let currentSearch = "";
 
-
-async function loadDashboardData() {
-  try {
-    const data = await window.Aster6API.fetchDashboardData();
-
-    document.getElementById("data-mode-badge").style.display = "none";
-    document.getElementById("api-status-badge").innerHTML =
-      '<span class="dot"></span> API Connected';
-
-    return data;
-  } catch (err) {
-    console.error("Failed to load dashboard data:", err);
-
-    document.getElementById("api-status-badge").innerHTML =
-      '<span class="dot" style="background:#ef4444"></span> API Offline';
-
-    return null;
-  }
-}
-
-
-function renderKPIs(s) {
-  const formatValue = (value) =>
-    value === null || value === undefined
-      ? "N/A"
-      : Number(value).toLocaleString();
-
-  document.getElementById("kpi-total-hazards").textContent =
-    formatValue(s.total_hazards);
-
-  document.getElementById("subtitle-count").textContent =
-    formatValue(s.total_hazards);
-
-  document.getElementById("kpi-high-risk").textContent =
-    formatValue(s.high_risk_segments);
-
-  document.getElementById("kpi-medium-risk").textContent =
-    formatValue(s.medium_risk_segments);
-
-  document.getElementById("kpi-low-risk").textContent =
-    formatValue(s.low_risk_segments);
-
-  document.getElementById("kpi-vehicles").textContent =
-    formatValue(s.total_vehicles);
-
-  document.getElementById("vehicle-total-pill").textContent =
-    `${formatValue(s.total_vehicles)} vehicles`;
-
-  document.getElementById("kpi-pedestrians").textContent =
-    formatValue(s.pedestrians_detected);
-
-  document.getElementById("kpi-alerts").textContent =
-    formatValue(s.pedestrian_alerts);
-
-  document.getElementById("kpi-density").textContent =
-    s.traffic_density ?? "N/A";
-}
-
-
-function renderVehicleBars(categories = {}) {
-  const container = document.getElementById("vehicle-bars");
-  const entries = Object.entries(categories || {});
-
-  if (!entries.length) {
-    container.innerHTML =
-      '<p class="card-sub">Vehicle detection data is not available in this batch.</p>';
-    return;
-  }
-
-  const maxVal = Math.max(...entries.map(([, value]) => Number(value) || 0), 1);
-
-  container.innerHTML = entries.map(([name, count]) => {
-    const value = Number(count) || 0;
-
-    return `
-      <div class="bar-row">
-        <span class="bar-label">${name}</span>
-        <div class="bar-track">
-          <div class="bar-fill" style="width:${(value / maxVal) * 100}%"></div>
-        </div>
-        <span class="bar-count">${value.toLocaleString()}</span>
-      </div>
-    `;
-  }).join("");
-}
-
-function renderSeverityChart(dist = {}) {
-  const high = Number(dist.HIGH) || 0;
-  const medium = Number(dist.MEDIUM) || 0;
-  const low = Number(dist.LOW) || 0;
-
-  const total = high + medium + low;
-
-  const canvas = document.getElementById("severityChart");
-
-  if (!canvas) return;
-
-  new Chart(canvas, {
-    type: "doughnut",
-    data: {
-      labels: ["High", "Medium", "Low"],
-      datasets: [{
-        data: [high, medium, low],
-        backgroundColor: ["#ef4444", "#f59e0b", "#10b981"],
-        borderWidth: 0
-      }]
-    },
-    options: {
-      cutout: "68%",
-      plugins: {
-        legend: { display: false }
-      }
-    }
-  });
-
-  document.getElementById("severity-breakdown").innerHTML = `
-    <div class="sev-line">
-      <span><i class="legend-dot high"></i> High</span>
-      <strong>${high} (${total ? Math.round(high / total * 100) : 0}%)</strong>
-    </div>
-    <div class="sev-line">
-      <span><i class="legend-dot medium"></i> Medium</span>
-      <strong>${medium} (${total ? Math.round(medium / total * 100) : 0}%)</strong>
-    </div>
-    <div class="sev-line">
-      <span><i class="legend-dot low"></i> Low</span>
-      <strong>${low} (${total ? Math.round(low / total * 100) : 0}%)</strong>
-    </div>
-  `;
-}
-
-function initMap() {
-  mapInstance = L.map("risk-map").setView([13.1986, 77.7066], 13);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(mapInstance);
-  markersLayer = L.layerGroup().addTo(mapInstance);
-}
-
-
-function getFilteredHazards() {
-  return allHazards.filter((h) => {
-    const matchSev =
-      currentSeverityFilter === "ALL" ||
-      h.severity === currentSeverityFilter;
-
-    const q = currentSearch.toLowerCase();
-
-    const hazardId = String(h.hazard_id);
-    const displayId = hazardId.startsWith("HZ-")
-      ? hazardId
-      : `HZ-${hazardId}`;
-
-    const matchSearch =
-      !q ||
-      displayId.toLowerCase().includes(q) ||
-      hazardId.toLowerCase().includes(q) ||
-      h.hazard_type.toLowerCase().includes(q) ||
-      h.status.toLowerCase().includes(q);
-
-    return matchSev && matchSearch;
-  });
-}
-
-function renderMapAndTable() {
-  const filtered = getFilteredHazards();
-  document.getElementById("table-count").textContent = filtered.length;
-
-  markersLayer.clearLayers();
-
-  const colors = {
-    HIGH: "#ef4444",
-    MEDIUM: "#f59e0b",
-    LOW: "#10b981"
+(() => {
+  const state = {
+    hazards: [],
+    severity: "ALL",
+    source: "ALL",
+    status: "ALL",
+    search: "",
+    maps: {},
+    layers: {}
   };
 
-  const bounds = [];
+  const $ = id => document.getElementById(id);
 
-  filtered.forEach((h) => {
-    const hasCoordinates =
-      Number.isFinite(Number(h.latitude)) &&
-      Number.isFinite(Number(h.longitude)) &&
-      h.latitude !== null &&
-      h.longitude !== null;
+  const titles = {
+    overview: "Road Intelligence Overview",
+    video: "Video Monitoring",
+    map: "Interactive Road Risk Map",
+    history: "Detection History",
+    analytics: "Traffic Analytics",
+    authority: "Authority Dashboard"
+  };
 
-    if (hasCoordinates) {
-      const marker = L.circleMarker(
-        [Number(h.latitude), Number(h.longitude)],
-        {
-          radius: 9,
-          fillColor: colors[h.severity] || "#2563eb",
-          color: "#fff",
-          weight: 2,
-          fillOpacity: 0.9
-        }
-      ).bindPopup(`
-        <strong>HZ-${h.hazard_id} · ${h.hazard_type}</strong><br/>
-        Severity: <b>${h.severity}</b><br/>
-        Confidence: ${Math.round(h.detection_confidence * 100)}%<br/>
-        Risk Score: <b>${h.risk_score ?? "N/A"}</b><br/>
-        Location source: ${h.location_source}
-      `);
-
-      marker.addTo(markersLayer);
-      bounds.push([Number(h.latitude), Number(h.longitude)]);
-    }
-  });
-
-  if (bounds.length) {
-    mapInstance.fitBounds(bounds, { padding: [30, 30] });
+  function escapeHTML(value) {
+    return String(value ?? "—").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
   }
 
-  const tbody = document.getElementById("hazards-tbody");
+  function toast(message) {
+    const element = $("toast");
+    element.textContent = message;
+    element.classList.add("show");
 
-  tbody.innerHTML = filtered.map((h) => {
-    const confidence = Math.round(
-      (Number(h.detection_confidence) || 0) * 100
+    setTimeout(() => {
+      element.classList.remove("show");
+    }, 3000);
+  }
+
+  function isRealGPS(hazard) {
+    return hazard.location_source === "real_gps" &&
+      Number.isFinite(hazard.latitude) &&
+      Number.isFinite(hazard.longitude);
+  }
+
+  function locationLabel(hazard) {
+    if (isRealGPS(hazard)) return "Real GPS";
+
+    if (hazard.location_source === "simulated") {
+      return "Simulated GPS";
+    }
+
+    return "Unavailable";
+  }
+
+  function severityClass(severity) {
+    return ["HIGH", "MEDIUM", "LOW"].includes(severity)
+      ? severity.toLowerCase()
+      : "unknown";
+  }
+
+  function switchTab(tab) {
+  if (!titles[tab]) return;
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
+
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    const isActive = panel.id === `tab-${tab}`;
+    panel.classList.toggle("active", isActive);
+    panel.hidden = !isActive;
+  });
+
+  $("page-title").textContent = titles[tab];
+  $("sidebar").classList.remove("open");
+
+  const mapKey = tab === "map" ? "full" : "overview";
+
+  if (state.maps[mapKey]) {
+    setTimeout(() => {
+      state.maps[mapKey].invalidateSize();
+    }, 120);
+  }
+}
+
+  function filteredHazards() {
+    const query = state.search.trim().toLowerCase();
+
+    return state.hazards.filter(hazard => {
+      const searchable = [
+        hazard.hazard_id,
+        hazard.tracker_id,
+        hazard.hazard_type,
+        hazard.road_segment
+      ].join(" ").toLowerCase();
+
+      return (
+        (state.severity === "ALL" ||
+          hazard.severity === state.severity) &&
+
+        (state.source === "ALL" ||
+          hazard.location_source === state.source) &&
+
+        (state.status === "ALL" ||
+          hazard.status === state.status) &&
+
+        (!query || searchable.includes(query))
+      );
+    });
+  }
+
+  function renderKPIs(summary) {
+    $("kpi-total-hazards").textContent =
+      summary.total_hazards.toLocaleString();
+
+    $("kpi-high-risk").textContent =
+      summary.high_risk_segments.toLocaleString();
+
+    $("kpi-medium-risk").textContent =
+      summary.medium_risk_segments.toLocaleString();
+
+    $("kpi-low-risk").textContent =
+      summary.low_risk_segments.toLocaleString();
+
+    [
+      "kpi-vehicles",
+      "kpi-pedestrians",
+      "kpi-alerts",
+      "kpi-density"
+    ].forEach(id => {
+      $(id).textContent = "Not collected";
+    });
+  }
+
+  function renderSeverity(distribution) {
+    const total =
+      distribution.HIGH +
+      distribution.MEDIUM +
+      distribution.LOW +
+      distribution.UNKNOWN;
+
+    const rows = [
+      ["HIGH", distribution.HIGH, "high"],
+      ["MEDIUM", distribution.MEDIUM, "medium"],
+      ["LOW", distribution.LOW, "low"],
+      ["UNCLASSIFIED", distribution.UNKNOWN, "unknown"]
+    ];
+
+    $("severity-bars").innerHTML = rows.map(([name, value, cls]) => {
+      const percentage = total
+        ? Math.round(value / total * 100)
+        : 0;
+
+      return `
+        <div>
+          <div class="severity-row-top">
+            <span>
+              <i class="severity-dot ${cls}"></i>
+              ${name}
+            </span>
+            <strong>${value} <small>${percentage}%</small></strong>
+          </div>
+          <div class="bar-track">
+            <span class="bar-fill ${cls}"
+              style="width:${percentage}%"></span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function coordinates(hazard) {
+    if (!isRealGPS(hazard)) return "Unavailable";
+
+    return `${hazard.latitude.toFixed(5)}, ${hazard.longitude.toFixed(5)}`;
+  }
+
+  function formatDate(value) {
+    if (!value) return "Not provided";
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? escapeHTML(value)
+      : date.toLocaleString();
+  }
+
+  function confidencePercentage(hazard) {
+    const value = Number(hazard.detection_confidence || 0);
+
+    return Math.max(
+      0,
+      Math.min(100, Math.round(value > 1 ? value : value * 100))
     );
+  }
 
-    const coordinates =
-      h.latitude !== null &&
-      h.longitude !== null &&
-      Number.isFinite(Number(h.latitude)) &&
-      Number.isFinite(Number(h.longitude))
-        ? `${Number(h.latitude).toFixed(4)}, ${Number(h.longitude).toFixed(4)}`
-        : "Unavailable";
-
-    const riskScore = h.risk_score ?? "N/A";
-    const source = h.location_source || "unavailable";
-    const timestamp = h.timestamp
-      ? new Date(h.timestamp).toLocaleString()
-      : "Unavailable";
+  function hazardRow(hazard, compact = false) {
+    const confidence = confidencePercentage(hazard);
+    const severity = severityClass(hazard.severity);
+    const locationSource = locationLabel(hazard);
 
     return `
       <tr>
-        <td><strong>HZ-${h.hazard_id}</strong></td>
-        <td>${h.hazard_type}</td>
+        <td><strong>HZ-${escapeHTML(hazard.hazard_id)}</strong></td>
+
+        ${compact ? "" : `
+          <td>${escapeHTML(hazard.tracker_id)}</td>
+        `}
+
+        <td>${escapeHTML(hazard.hazard_type)}</td>
+        <td>${confidence}%</td>
+
         <td>
-          <div class="conf-wrap">
-            <span>${confidence}%</span>
-            <div class="conf-bar">
-              <span style="width:${confidence}%"></span>
-            </div>
-          </div>
-        </td>
-        <td>
-          <span class="badge badge-${String(h.severity).toLowerCase()}">
-            ${h.severity}
+          <span class="badge ${severity}">
+            ${escapeHTML(hazard.severity)}
           </span>
         </td>
-        <td><strong>${riskScore}</strong></td>
-        <td>${coordinates}</td>
-        <td>${source}</td>
-        <td>${timestamp}</td>
+
         <td>
-          <span class="status-chip ${h.status}">
-            ${String(h.status).replace("_", " ")}
-          </span>
+          ${compact
+            ? escapeHTML(coordinates(hazard))
+            : hazard.risk_score === null
+              ? "N/A"
+              : `${escapeHTML(hazard.risk_score)}/100`
+          }
         </td>
+
+        ${compact ? "" : `
+          <td>${escapeHTML(coordinates(hazard))}</td>
+          <td>${escapeHTML(locationSource)}</td>
+          <td>${formatDate(hazard.timestamp)}</td>
+          <td>${escapeHTML(hazard.status)}</td>
+        `}
       </tr>
     `;
-  }).join("");
-}
-
-function exportCSV() {
-  const rows = getFilteredHazards();
-  const header = "hazard_id,hazard_type,detection_confidence,severity,risk_score,latitude,longitude,location_source,timestamp,status";
-  const body = rows.map(h => `${h.hazard_id},"${h.hazard_type}",${h.detection_confidence},${h.severity},${h.risk_score},${h.latitude},${h.longitude},${h.location_source},${h.timestamp},${h.status}`);
-  const blob = new Blob([[header, ...body].join("\n")], { type: "text/csv" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "aster6-hazards.csv";
-  a.click();
-}
-
-document.addEventListener("DOMContentLoaded", async () => {
-  initMap();
-
-  const data = await loadDashboardData();
-
-  if (data) {
-    allHazards = data.hazards || [];
-    renderKPIs(data.summary);
-    renderVehicleBars(data.vehicle_categories);
-    renderSeverityChart(data.severity_distribution);
-    renderMapAndTable();
-  } else {
-    document.getElementById("vehicle-bars").innerHTML =
-      '<p class="card-sub">Waiting for backend connection.</p>';
-
-    document.getElementById("hazards-tbody").innerHTML =
-      '<tr><td colspan="9">Backend unavailable. Hazard records could not be loaded.</td></tr>';
   }
-  
 
-  document.getElementById("global-search").addEventListener("input", (e) => {
-    currentSearch = e.target.value;
-    renderMapAndTable();
-  });
-  document.getElementById("table-search").addEventListener("input", (e) => {
-    currentSearch = e.target.value;
-    renderMapAndTable();
-  });
-  document.getElementById("severity-filter").addEventListener("change", (e) => {
-    currentSeverityFilter = e.target.value;
-    renderMapAndTable();
-  });
-  document.querySelectorAll("[data-map-filter]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-map-filter]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentSeverityFilter = btn.dataset.mapFilter;
-      renderMapAndTable();
+  function renderTables() {
+    const hazards = filteredHazards();
+
+    $("overview-tbody").innerHTML = hazards.length
+      ? hazards.slice(0, 6)
+          .map(hazard => hazardRow(hazard, true))
+          .join("")
+      : `<tr><td colspan="6">No matching records.</td></tr>`;
+
+    $("history-tbody").innerHTML = hazards.length
+      ? hazards.map(hazard => hazardRow(hazard)).join("")
+      : `<tr><td colspan="10">No matching records.</td></tr>`;
+
+    $("history-count").textContent =
+      `${hazards.length} of ${state.hazards.length} records`;
+  }
+
+  function renderAuthority() {
+    const order = {
+      HIGH: 0,
+      MEDIUM: 1,
+      LOW: 2
+    };
+
+    const hazards = [...filteredHazards()].sort((a, b) =>
+      (order[a.severity] ?? 3) -
+      (order[b.severity] ?? 3)
+    );
+
+    $("authority-list").innerHTML = hazards.length
+      ? hazards.map(hazard => `
+        <div class="authority-item">
+          <span class="badge ${severityClass(hazard.severity)}">
+            ${escapeHTML(hazard.severity)}
+          </span>
+
+          <div class="authority-main">
+            <strong>
+              HZ-${escapeHTML(hazard.hazard_id)}
+              · ${escapeHTML(hazard.hazard_type)}
+            </strong>
+
+            <small>
+              Tracker ${escapeHTML(hazard.tracker_id)}
+              · ${escapeHTML(locationLabel(hazard))}
+              · Confidence ${confidencePercentage(hazard)}%
+            </small>
+          </div>
+
+          <span class="authority-status">
+            ${escapeHTML(hazard.status)}
+          </span>
+        </div>
+      `).join("")
+      : "No matching hazards.";
+  }
+
+  function initMaps() {
+    if (!window.L) {
+      $("overview-map").textContent =
+        "Map library unavailable. Check your internet connection.";
+
+      $("full-map").textContent =
+        "Map library unavailable. Check your internet connection.";
+
+      return;
+    }
+
+    // General map viewing position only.
+    // This is NOT a hazard location or GPS measurement.
+    const generalMapView = [20.5937, 78.9629];
+
+    [
+      ["overview", "overview-map", 4],
+      ["full", "full-map", 5]
+    ].forEach(([key, elementId, zoom]) => {
+      const map = L.map(elementId).setView(generalMapView, zoom);
+
+      L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          attribution: "&copy; OpenStreetMap"
+        }
+      ).addTo(map);
+
+      state.maps[key] = map;
+      state.layers[key] = L.layerGroup().addTo(map);
     });
-  });
-  document.getElementById("export-btn").addEventListener("click", exportCSV);
-
-  const modal = document.getElementById("upload-modal");
-  document.getElementById("upload-btn").addEventListener("click", () => modal.classList.remove("hidden"));
-  document.getElementById("close-modal").addEventListener("click", () => modal.classList.add("hidden"));
-  document.getElementById("cancel-upload").addEventListener("click", () => modal.classList.add("hidden"));
-  modal.addEventListener("click", (event) => {
-  if (event.target === modal) {
-    modal.classList.add("hidden");
   }
-});
-  document.getElementById("start-upload-btn").addEventListener("click", () => {
-    const file = document.getElementById("video-file-input").files[0];
-    document.getElementById("upload-status").textContent = file
-      ? `Selected "${file.name}". Ready to POST to ${window.ASTER6_CONFIG.API_BASE_URL}/upload-video when backend is live.`
-      : "Please select a video file first.";
-  });
-});
+
+  function renderMaps() {
+    // Only verified real GPS records are allowed on the hazard map.
+    const realGPSHazards = state.hazards.filter(isRealGPS);
+
+    ["overview", "full"].forEach(key => {
+      const layer = state.layers[key];
+
+      if (!layer) return;
+
+      layer.clearLayers();
+
+      realGPSHazards.forEach(hazard => {
+        const colors = {
+          HIGH: "#dc515c",
+          MEDIUM: "#d99427",
+          LOW: "#159b79"
+        };
+
+        L.circleMarker(
+          [hazard.latitude, hazard.longitude],
+          {
+            radius: 8,
+            color: "#fff",
+            weight: 2,
+            fillColor: colors[hazard.severity] || "#64748b",
+            fillOpacity: 0.9
+          }
+        ).bindPopup(`
+          <strong>HZ-${escapeHTML(hazard.hazard_id)}</strong><br>
+          ${escapeHTML(hazard.hazard_type)}<br>
+          Severity: ${escapeHTML(hazard.severity)}<br>
+          Location: Real GPS
+        `).addTo(layer);
+      });
+    });
+
+    const message = realGPSHazards.length
+      ? `${realGPSHazards.length} hazards have verified real GPS coordinates.`
+      : "No verified real GPS coordinates are available. No hazard markers have been plotted.";
+
+    $("overview-map-note").textContent = message;
+    $("full-map-note").textContent = message;
+
+    $("map-location-count").textContent =
+      `${realGPSHazards.length} verified mapped hazards`;
+  }
+
+  function renderAll() {
+    renderTables();
+    renderAuthority();
+    renderMaps();
+  }
+
+  function exportCSV() {
+    const hazards = filteredHazards();
+
+    const columns = [
+      "hazard_id",
+      "tracker_id",
+      "hazard_type",
+      "detection_confidence",
+      "severity",
+      "dominant_severity",
+      "risk_score",
+      "latitude",
+      "longitude",
+      "location_source",
+      "location_timestamp",
+      "gps_match_status",
+      "timestamp",
+      "status"
+    ];
+
+    const quote = value =>
+      `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+    const csv = [
+      columns.join(","),
+      ...hazards.map(hazard =>
+        columns.map(key => quote(hazard[key])).join(",")
+      )
+    ].join("\r\n");
+
+    const url = URL.createObjectURL(
+      new Blob([csv], { type: "text/csv;charset=utf-8" })
+    );
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download =
+      `aster6-batch-${window.ASTER6_CONFIG.BATCH_ID}.csv`;
+
+    link.click();
+    URL.revokeObjectURL(url);
+
+    toast("CSV exported successfully.");
+  }
+
+  // Video upload and AI processing
+  async function setupUpload() {
+    const input = $("video-file-input");
+
+    input.addEventListener("change", () => {
+      $("selected-video-name").textContent =
+        input.files[0]?.name || "No video selected";
+    });
+
+    $("start-upload-btn").addEventListener("click", async () => {
+      const file = input.files[0];
+
+      if (!file) {
+        toast("Select a video first.");
+        return;
+      }
+
+      const extension = file.name
+        .slice(file.name.lastIndexOf("."))
+        .toLowerCase();
+
+      if (![".mp4", ".mov", ".avi", ".mkv"].includes(extension)) {
+        toast("Unsupported video format.");
+        return;
+      }
+
+      if (file.size > 200 * 1024 * 1024) {
+        toast("Video exceeds 200 MB.");
+        return;
+      }
+
+      const button = $("start-upload-btn");
+      button.disabled = true;
+      button.textContent = "Processing…";
+
+      $("upload-status").textContent =
+        "Uploading video and running AI inference. Please wait…";
+
+      try {
+        const result = await window.Aster6API.uploadVideo(file);
+
+        $("processing-session").textContent =
+          `Session #${result.session_id} · ${result.status}`;
+
+        if (result.batch_id === undefined || result.batch_id === null) {
+          throw new Error(
+            "The server did not return a batch ID. Check the backend response."
+          );
+        }
+
+        $("upload-status").innerHTML = `
+          <strong>AI processing completed.</strong><br>
+          Session ID: ${escapeHTML(result.session_id)}<br>
+          Status: ${escapeHTML(result.status)}<br>
+          Batch ID: ${escapeHTML(result.batch_id)}
+        `;
+
+        // Load the newly created batch.
+        window.ASTER6_CONFIG.BATCH_ID = result.batch_id;
+
+        const data = await window.Aster6API.fetchDashboardData();
+
+        state.hazards = data.hazards;
+
+        renderKPIs(data.summary);
+        renderSeverity(data.severity_distribution);
+
+        const batch = data.batch_info;
+
+        $("batch-info").textContent = [
+          `Batch #${batch.id}`,
+          `Source: ${batch.source_video}`,
+          `${batch.total_frames ?? "N/A"} frames`,
+          `${batch.total_detections ?? "N/A"} detection instances`,
+          `${batch.unique_hazards} unique hazards`
+        ].join(" · ");
+
+        $("page-subtitle").textContent =
+          `Batch #${batch.id} · ${batch.source_video} · GPS integration pending`;
+
+        renderAll();
+
+        toast("AI processing completed. Dashboard updated.");
+
+        input.value = "";
+        $("selected-video-name").textContent = "No video selected";
+
+      } catch (error) {
+        $("upload-status").textContent =
+          `Processing failed: ${error.message}`;
+
+        toast(`Processing failed: ${error.message}`);
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Upload Video";
+      }
+    });
+  }
+
+  function setupControls() {
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.addEventListener("click", () => {
+        switchTab(button.dataset.tab);
+      });
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(button => {
+      button.addEventListener("click", () => {
+        switchTab(button.dataset.jumpTab);
+      });
+    });
+
+    $("menu-toggle").addEventListener("click", () => {
+      $("sidebar").classList.toggle("open");
+    });
+
+    $("global-search").addEventListener("input", event => {
+      state.search = event.target.value;
+      renderAll();
+    });
+
+    $("severity-filter").addEventListener("change", event => {
+      state.severity = event.target.value;
+      renderAll();
+    });
+
+    $("source-filter").addEventListener("change", event => {
+      state.source = event.target.value;
+      renderAll();
+    });
+
+    $("status-filter").addEventListener("change", event => {
+      state.status = event.target.value;
+      renderAll();
+    });
+
+    $("export-csv-btn").addEventListener("click", exportCSV);
+  }
+
+  async function init() {
+    setupControls();
+    await setupUpload();
+    initMaps();
+
+    try {
+      const [health, data] = await Promise.all([
+        window.Aster6API.health(),
+        window.Aster6API.fetchDashboardData()
+      ]);
+
+      if (health.status !== "healthy") {
+        throw new Error("Backend database is unhealthy.");
+      }
+
+      state.hazards = data.hazards;
+
+      $("api-status-badge").textContent = "● API Connected";
+
+      renderKPIs(data.summary);
+      renderSeverity(data.severity_distribution);
+
+      const batch = data.batch_info;
+
+      $("batch-info").textContent = [
+        `Batch #${batch.id}`,
+        `Source: ${batch.source_video}`,
+        `${batch.total_frames ?? "N/A"} frames`,
+        `${batch.total_detections ?? "N/A"} detection instances`,
+        `${batch.unique_hazards} unique hazards`
+      ].join(" · ");
+
+      $("page-subtitle").textContent =
+        `Batch #${batch.id} · ${batch.source_video} · GPS integration pending`;
+
+      renderAll();
+
+    } catch (error) {
+      $("api-status-badge").textContent = "● API Offline";
+
+      $("batch-info").textContent =
+        `Unable to load backend data: ${error.message}`;
+
+      $("overview-tbody").innerHTML =
+        `<tr><td colspan="6">Backend unavailable. Check FastAPI.</td></tr>`;
+
+      $("history-tbody").innerHTML =
+        `<tr><td colspan="10">Backend unavailable.</td></tr>`;
+
+      $("authority-list").textContent = "Backend unavailable.";
+
+      toast("Could not connect to the backend.");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

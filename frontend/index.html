@@ -1,254 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aster6 2.0 – Road Intelligence Overview</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aster6 2.0 | Road Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-logo">A6</div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A6</div>
+      <div><strong>Aster6 <small>2.0</small></strong><p>Road Intelligence</p></div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-menu">
+      <button class="nav-item active" data-tab="overview">▦ Overview</button>
+      <button class="nav-item" data-tab="video">▣ Video Monitoring</button>
+      <button class="nav-item" data-tab="map">⌖ Road Risk Map</button>
+      <button class="nav-item" data-tab="history">☷ Detection History</button>
+      <button class="nav-item" data-tab="analytics">▥ Traffic Analytics</button>
+      <button class="nav-item" data-tab="authority">⚑ Authority Dashboard</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="nav-label">BACKEND STATUS</div>
+      <div id="api-status-badge" class="status-pill">Connecting…</div>
+      <p class="sidebar-note">Aster6 · Road safety intelligence</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div class="header-title">
+        <button id="menu-toggle" class="menu-toggle">☰</button>
         <div>
-          <div class="brand-name">Aster6 <span class="version-badge">2.0</span></div>
-          <div class="brand-sub">Road Intelligence</div>
+          <div class="eyebrow">ROAD SAFETY MONITORING</div>
+          <h1 id="page-title">Road Intelligence Overview</h1>
+          <p id="page-subtitle" class="subtitle">Loading detection batch…</p>
         </div>
       </div>
-
-      <div class="nav-label">MONITORING</div>
-      <nav class="nav-menu">
-        <a href="#" class="nav-item active" data-section="overview">Overview</a>
-        <a href="#" class="nav-item" data-section="video">Video Monitoring</a>
-        <a href="#" class="nav-item" data-section="map">Road Risk Map</a>
-        <a href="#" class="nav-item" data-section="history">Detection History</a>
-        <a href="#" class="nav-item" data-section="analytics">Traffic Analytics</a>
-        <a href="#" class="nav-item" data-section="authority">Authority Dashboard</a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="health-label">SYSTEM HEALTH</div>
-        <div id="api-status-badge" class="status-pill status-connected">
-          <span class="dot"></span> API Connected (Mock)
-        </div>
+      <div class="header-actions">
+        <input id="global-search" class="search-input" placeholder="Search hazards or IDs">
+        <button class="btn-primary" data-jump-tab="video">＋ Upload Video</button>
       </div>
-    </aside>
+    </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Top Header -->
-      <header class="top-header">
-        <div>
-          <div class="title-row">
-            <h1>Road Intelligence Overview</h1>
-            <span id="data-mode-badge" class="sample-badge">Sample Data</span>
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-heading">
+        <div><h2>Detection Overview</h2><p>Summary of the selected AI processing batch.</p></div>
+        <span class="live-tag">● LIVE API DATA</span>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card"><span>Unique Hazards</span><strong id="kpi-total-hazards">—</strong><small>Tracked hazard records</small></article>
+        <article class="kpi-card"><span>High Severity</span><strong class="danger" id="kpi-high-risk">—</strong><small>High severity records</small></article>
+        <article class="kpi-card"><span>Medium Severity</span><strong class="warning" id="kpi-medium-risk">—</strong><small>Medium severity records</small></article>
+        <article class="kpi-card"><span>Low Severity</span><strong class="success" id="kpi-low-risk">—</strong><small>Low severity records</small></article>
+      </div>
+
+      <div class="info-strip" id="batch-info">Loading batch information…</div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><h3>Road Location Overview</h3><p>Only verified GPS coordinates are displayed.</p></div>
+            <button class="text-button" data-jump-tab="map">Open map →</button>
           </div>
-          <p class="subtitle">6 districts · <span id="subtitle-count">0</span> hazards in the selected range · Updated just now</p>
+          <div id="overview-map" class="map-frame"></div>
+          <p id="overview-map-note" class="map-note">Checking GPS data…</p>
+        </article>
+
+        <article class="panel">
+          <h3>Severity Distribution</h3>
+          <p class="panel-description">Based on the current hazard records.</p>
+          <div id="severity-bars" class="severity-bars"></div>
+          <hr>
+          <h3>Additional Monitoring Metrics</h3>
+          <div class="metric-list">
+            <div>Vehicles detected <strong id="kpi-vehicles">Not collected</strong></div>
+            <div>Pedestrians detected <strong id="kpi-pedestrians">Not collected</strong></div>
+            <div>Pedestrian alerts <strong id="kpi-alerts">Not collected</strong></div>
+            <div>Traffic density <strong id="kpi-density">Not collected</strong></div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div><h3>Recent Detections</h3><p>Latest records from this batch.</p></div>
+          <button class="text-button" data-jump-tab="history">View all →</button>
         </div>
-
-        <div class="header-actions">
-          <input type="text" id="global-search" class="search-input" placeholder="Search hazards, locations, or IDs..." />
-          <select id="severity-filter" class="select-input">
-            <option value="ALL">Severity: All</option>
-            <option value="HIGH">High</option>
-            <option value="MEDIUM">Medium</option>
-            <option value="LOW">Low</option>
-          </select>
-          <button id="upload-btn" class="btn-primary">+ Upload Video</button>
-        </div>
-      </header>
-
-      <!-- KPI Cards (2 rows x 4 cols) -->
-      <section class="kpi-grid">
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Total Detected Hazards</span>
-            <span class="kpi-icon amber">!</span>
-          </div>
-          <div class="kpi-value" id="kpi-total-hazards">--</div>
-          <div class="kpi-sub positive">+12.4% vs. prior 7 days</div>
-        </div>
-
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title"> High-Severity Hazards</span>
-            <span class="badge badge-high">High</span>
-          </div>
-          <div class="kpi-value" id="kpi-high-risk">--</div>
-          <div class="kpi-sub">Across 6 districts · 3.1% of network</div>
-        </div>
-
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Medium-Severity Hazards</span>
-            <span class="badge badge-medium">Medium</span>
-          </div>
-          <div class="kpi-value" id="kpi-medium-risk">--</div>
-          <div class="kpi-sub">Scheduled for weekly review</div>
-        </div>
-
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Low-Severity Hazards</span>
-            <span class="badge badge-low">Low</span>
-          </div>
-          <div class="kpi-value" id="kpi-low-risk">--</div>
-          <div class="kpi-sub">Stable vs. prior 7 days</div>
-        </div>
-
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Total Vehicles Detected</span>
-            <span class="kpi-icon blue">V</span>
-          </div>
-          <div class="kpi-value" id="kpi-vehicles">--</div>
-          <div class="kpi-sub positive">+6.8% vs. prior 7 days</div>
-        </div>
-
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Pedestrians Detected</span>
-            <span class="kpi-icon gray">P</span>
-          </div>
-          <div class="kpi-value" id="kpi-pedestrians">--</div>
-          <div class="kpi-sub">412 inside marked crossing zones</div>
-        </div>
-
-        <div class="card kpi-card alert-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Pedestrian Safety Alerts</span>
-            <span class="badge badge-solid-red">Action needed</span>
-          </div>
-          <div class="kpi-value text-red" id="kpi-alerts">--</div>
-          <div class="kpi-sub">9 unresolved · 3 critical</div>
-        </div>
-
-        <div class="card kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-title">Current Traffic Density</span>
-            <span class="kpi-icon gray">T</span>
-          </div>
-          <div class="kpi-value" id="kpi-density">--</div>
-          <div class="density-bar">
-            <span class="filled"></span>
-            <span class="filled"></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="kpi-sub">Peak expected around 17:30</div>
-        </div>
-      </section>
-
-      <!-- Middle Split: Map + Quick Analytics -->
-      <section class="split-grid">
-        <div class="card map-card">
-          <div class="card-header">
-            <div>
-              <h2>Road Risk Map</h2>
-              <p class="card-sub">Hazard markers across monitored segments · <span id="map-source-note">Sample data</span></p>
-            </div>
-            <div class="map-filters">
-              <button class="chip active" data-map-filter="ALL">All</button>
-              <button class="chip" data-map-filter="HIGH">High</button>
-              <button class="chip" data-map-filter="MEDIUM">Medium</button>
-              <button class="chip" data-map-filter="LOW">Low</button>
-            </div>
-          </div>
-          <div id="risk-map" class="map-container"></div>
-          <div class="map-legend">
-            <span><i class="legend-dot high"></i> High (70–100)</span>
-            <span><i class="legend-dot medium"></i> Medium (40–69)</span>
-            <span><i class="legend-dot low"></i> Low (0–39)</span>
-          </div>
-        </div>
-
-        <div class="card analytics-card">
-          <div class="card-header">
-            <div>
-              <h2>Traffic &amp; Hazard Quick Analytics</h2>
-              <p class="card-sub">Last 7 days · Sample data</p>
-            </div>
-            <span class="pill-neutral" id="vehicle-total-pill">-- vehicles</span>
-          </div>
-
-          <h3 class="mini-heading">Vehicle Categories</h3>
-          <div id="vehicle-bars" class="bar-chart"></div>
-
-          <h3 class="mini-heading" style="margin-top: 24px;">Hazard Distribution by Severity</h3>
-          <div class="severity-summary">
-            <div class="donut-wrap">
-              <canvas id="severityChart" width="140" height="140"></canvas>
-            </div>
-            <div class="severity-stats" id="severity-breakdown"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Recent Detection History Table -->
-      <section class="card table-card">
-        <div class="card-header">
-          <div>
-            <h2>Recent Detection History</h2>
-            <p class="card-sub">Showing <span id="table-count">0</span> detections matching current filters</p>
-          </div>
-          <div class="table-actions">
-            <input type="text" id="table-search" class="search-input small" placeholder="Search detections..." />
-            <button id="export-btn" class="btn-outline">Export CSV</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
+        <div class="table-scroll">
           <table>
-            <thead>
-              <tr>
-                <th>HAZARD ID</th>
-                <th>HAZARD TYPE</th>
-                <th>DETECTION CONFIDENCE</th>
-                <th>ESTIMATED SEVERITY</th>
-                <th>RISK SCORE</th>
-                <th>COORDINATES</th>
-                <th>SOURCE</th>
-                <th>TIMESTAMP</th>
-                <th>REPORT STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="hazards-tbody"></tbody>
+            <thead><tr><th>Hazard</th><th>Type</th><th>Confidence</th><th>Severity</th><th>Coordinates</th><th>Risk Score</th></tr></thead>
+            <tbody id="overview-tbody"><tr><td colspan="6">Loading…</td></tr></tbody>
           </table>
         </div>
-      </section>
+      </article>
+    </section>
 
-      <footer class="app-footer">
-        Aster6 2.0 · Road Intelligence Platform · Sample data for development preview
-      </footer>
-    </main>
-  </div>
-
-  <!-- Upload Modal (hooked to POST /upload-video) -->
-  <div id="upload-modal" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Upload Road Video</h3>
-        <button id="close-modal" class="btn-icon">&times;</button>
+    <!-- VIDEO -->
+    <section id="tab-video" class="tab-panel">
+      <div class="section-heading">
+        <div><h2>Video Monitoring</h2><p>Upload recorded road footage to the backend.</p></div>
+        <span class="coming-tag">AI PROCESSING INTEGRATION PENDING</span>
       </div>
-      <p class="card-sub">Select a recorded road video to send to the backend AI pipeline.</p>
-      <input type="file" id="video-file-input" accept="video/mp4,video/mov,video/avi" class="file-input" />
-      <div id="upload-status" class="upload-status"></div>
-      <div class="modal-actions">
-        <button id="cancel-upload" class="btn-outline">Cancel</button>
-        <button id="start-upload-btn" class="btn-primary">Upload &amp; Analyze</button>
+      <div class="content-grid">
+        <article class="panel">
+          <h3>Upload Road Footage</h3>
+          <p class="panel-description">MP4, MOV, AVI or MKV · Maximum 200 MB.</p>
+          <div class="upload-zone">
+            <div class="upload-symbol">↑</div>
+            <h3>Select a road video</h3>
+            <input type="file" id="video-file-input" accept=".mp4,.mov,.avi,.mkv">
+            <label for="video-file-input" class="btn-primary">Choose Video</label>
+            <p id="selected-video-name">No video selected</p>
+          </div>
+          <div class="notice">
+            <strong>Important:</strong> The current backend stores uploaded videos and creates a QUEUED session. AI inference on newly uploaded videos is not connected yet. GPS file upload is also not supported by this endpoint.
+          </div>
+          <button id="start-upload-btn" class="btn-primary full-width">Upload Video</button>
+          <div id="upload-status" class="upload-result">No upload started.</div>
+        </article>
+        <article class="panel">
+          <h3>Processing Workflow</h3>
+          <ol class="workflow">
+            <li>1. Select video</li>
+            <li>2. Upload and store video</li>
+            <li class="pending">3. AI inference — Coming soon</li>
+            <li class="pending">4. Review detections — After integration</li>
+          </ol>
+          <div id="processing-session" class="info-strip">No session created yet.</div>
+        </article>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+    <!-- MAP -->
+    <section id="tab-map" class="tab-panel">
+      <div class="section-heading">
+        <div><h2>Road Risk Map</h2><p>Geographic view of hazards with verified coordinates.</p></div>
+        <span class="neutral-tag" id="map-location-count">0 mapped hazards</span>
+      </div>
+      <article class="panel">
+        <div id="full-map" class="large-map"></div>
+        <p id="full-map-note" class="map-note">Location data will appear here when available.</p>
+      </article>
+      <div class="notice">The current imported batch has unavailable GPS coordinates. No invented or approximate hazard markers will be displayed.</div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="section-heading">
+        <div><h2>Detection History</h2><p>Search, filter and export hazard records.</p></div>
+        <button id="export-csv-btn" class="btn-outline">↓ Export CSV</button>
+      </div>
+      <article class="panel">
+        <div class="filter-row">
+          <label>Severity
+            <select id="severity-filter">
+              <option value="ALL">All</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option>
+            </select>
+          </label>
+          <label>Location Source
+            <select id="source-filter">
+              <option value="ALL">All</option><option value="unavailable">Unavailable</option><option value="gps_track">GPS Track</option><option value="gps">GPS</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="status-filter">
+              <option value="ALL">All</option><option value="reported">Reported</option><option value="pending">Pending</option><option value="under_review">Under Review</option><option value="repair_scheduled">Repair Scheduled</option><option value="resolved">Resolved</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Hazard ID</th><th>Tracker</th><th>Type</th><th>Confidence</th><th>Severity</th><th>Risk</th><th>Coordinates</th><th>Source</th><th>Timestamp</th><th>Status</th></tr></thead>
+            <tbody id="history-tbody"><tr><td colspan="10">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <p id="history-count" class="table-foot">0 records</p>
+      </article>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="section-heading"><div><h2>Traffic Analytics</h2><p>Traffic and pedestrian analytics require corresponding backend data.</p></div><span class="coming-tag">DATA NOT AVAILABLE</span></div>
+      <div class="content-grid">
+        <article class="panel empty-state">
+          <h3>Traffic Analytics Not Available</h3>
+          <p>The current batch contains pothole detections. Vehicle counts, hourly trends and traffic density are not supplied by the backend.</p>
+        </article>
+        <article class="panel empty-state">
+          <h3>Pedestrian Analytics Not Available</h3>
+          <p>Pedestrian counts, proximity events and near-miss alerts are not included in the current backend response.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUTHORITY -->
+    <section id="tab-authority" class="tab-panel">
+      <div class="section-heading"><div><h2>Authority Dashboard</h2><p>Review detected road hazards.</p></div><span class="neutral-tag">READ ONLY</span></div>
+      <div class="notice">Status updates and repair scheduling are disabled because the current backend does not expose a verified status-update endpoint.</div>
+      <article class="panel">
+        <h3>Hazard Review Queue</h3>
+        <div id="authority-list" class="authority-list">Loading…</div>
+      </article>
+    </section>
+
+    <footer class="app-footer">Aster6 2.0 · AI-powered Road and Traffic Intelligence Platform</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
