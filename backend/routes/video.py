@@ -1,8 +1,10 @@
-﻿from datetime import datetime, timezone
+﻿
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
+from starlette.concurrency import run_in_threadpool
 
 from backend.config import (
     UPLOAD_DIR,
@@ -10,6 +12,13 @@ from backend.config import (
     ALLOWED_VIDEO_EXTENSIONS
 )
 from backend.database import get_db
+from backend.schemas import (
+    AIBatchCreate,
+    AIProcessingMetadata,
+    AIHazardRecord
+)
+from backend.services.hazard_service import create_ai_batch
+from video_processor import process_video
 
 router = APIRouter(tags=["Video Processing"])
 
@@ -31,6 +40,41 @@ def is_valid_video_signature(extension: str, header: bytes) -> bool:
         return header.startswith(bytes.fromhex("1A45DFA3"))
 
     return False
+
+
+def update_session(
+    session_id: int,
+    status: str,
+    frames_processed: int = 0,
+    detection_count: int = 0,
+    error_message: str | None = None
+):
+    completed_at = (
+        datetime.now(timezone.utc).isoformat()
+        if status in ("COMPLETED", "FAILED")
+        else None
+    )
+
+    with get_db() as connection:
+        connection.execute(
+            """
+            UPDATE processing_sessions
+            SET status = ?,
+                frames_processed = ?,
+                detection_count = ?,
+                error_message = ?,
+                completed_at = ?
+            WHERE id = ?
+            """,
+            (
+                status,
+                frames_processed,
+                detection_count,
+                error_message,
+                completed_at,
+                session_id
+            )
+        )
 
 
 def get_session(session_id: int):
@@ -65,12 +109,15 @@ async def upload_video(file: UploadFile = File(...)):
     temporary_path = UPLOAD_DIR / f".{uuid4().hex}.part"
 
     total_bytes = 0
+    session_id = None
     saved_successfully = False
 
     try:
         header = await file.read(16)
 
-        if len(header) < 12 or not is_valid_video_signature(extension, header):
+        if len(header) < 12 or not is_valid_video_signature(
+            extension, header
+        ):
             raise HTTPException(
                 status_code=415,
                 detail="The uploaded file does not have a valid video signature."
@@ -89,7 +136,6 @@ async def upload_video(file: UploadFile = File(...)):
 
             while True:
                 chunk = await file.read(CHUNK_SIZE)
-
                 if not chunk:
                     break
 
@@ -118,31 +164,73 @@ async def upload_video(file: UploadFile = File(...)):
                     detection_count,
                     created_at
                 )
-                VALUES (?, ?, 0, 0, ?)
+                VALUES (?, 'PROCESSING', 0, 0, ?)
                 """,
-                (unique_name, "QUEUED", created_at)
+                (unique_name, created_at)
             )
-
             session_id = cursor.lastrowid
 
+        # Run CPU-heavy inference outside the async event loop.
+        result = await run_in_threadpool(
+            process_video,
+            str(final_path)
+        )
+
+        batch_result = None
+
+        if result["hazards"]:
+            batch_payload = AIBatchCreate(
+                source_video=Path(original_name).name,
+                processing_metadata=AIProcessingMetadata(
+                    total_frames=result["total_frames"],
+                    total_detections=result["total_detections"],
+                    unique_hazards=result["unique_hazards"]
+                ),
+                hazards=[
+                    AIHazardRecord(**hazard)
+                    for hazard in result["hazards"]
+                ]
+            )
+
+            batch_result = create_ai_batch(batch_payload)
+
+        update_session(
+            session_id=session_id,
+            status="COMPLETED",
+            frames_processed=result["total_frames"],
+            detection_count=result["total_detections"]
+        )
+
         return {
-            "message": "Video uploaded successfully.",
+            "message": "Video processing completed.",
             "session_id": session_id,
             "filename": unique_name,
             "original_filename": Path(original_name).name,
             "file_size_bytes": total_bytes,
-            "status": "QUEUED",
-            "processing_started": False,
-            "note": "Upload is stored. AI processing will be connected in a later integration milestone."
+            "status": "COMPLETED",
+            "processing_started": True,
+            "processing": result,
+            "batch": batch_result,
+            "note": (
+                "GPS is unavailable. Hazard severity is unclassified "
+                "until a validated severity method is integrated."
+            )
         }
 
     except HTTPException:
         raise
 
-    except OSError:
+    except Exception as error:
+        if session_id is not None:
+            update_session(
+                session_id=session_id,
+                status="FAILED",
+                error_message=str(error)[:1000]
+            )
+
         raise HTTPException(
             status_code=500,
-            detail="Unable to store the uploaded video."
+            detail=f"Video processing failed: {str(error)}"
         )
 
     finally:
@@ -151,10 +239,8 @@ async def upload_video(file: UploadFile = File(...)):
         if temporary_path.exists():
             temporary_path.unlink(missing_ok=True)
 
-        if saved_successfully:
-            # If session creation failed, remove the orphaned video.
-            if "session_id" not in locals():
-                final_path.unlink(missing_ok=True)
+        if saved_successfully and session_id is None:
+            final_path.unlink(missing_ok=True)
 
 
 @router.get("/processing-status")
