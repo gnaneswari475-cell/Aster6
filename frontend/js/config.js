@@ -2,7 +2,7 @@
 window.ASTER6_CONFIG = {
   API_BASE_URL: "http://127.0.0.1:8000",
   BATCH_ID: 3,
-  USE_MOCK_DATA: false,
+  USE_MOCK_DATA: true,
   MOCK_DATA_URL: "data/sample-data.json",
   ENDPOINTS: {
     HEALTH: "/health",

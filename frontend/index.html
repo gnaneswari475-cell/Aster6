@@ -76,7 +76,7 @@
 
         <div class="card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">High-Risk Road Segments</span>
+            <span class="kpi-title"> High-Severity Hazards</span>
             <span class="badge badge-high">High</span>
           </div>
           <div class="kpi-value" id="kpi-high-risk">--</div>
@@ -85,7 +85,7 @@
 
         <div class="card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">Medium-Risk Road Segments</span>
+            <span class="kpi-title">Medium-Severity Hazards</span>
             <span class="badge badge-medium">Medium</span>
           </div>
           <div class="kpi-value" id="kpi-medium-risk">--</div>
@@ -94,7 +94,7 @@
 
         <div class="card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">Low-Risk Road Segments</span>
+            <span class="kpi-title">Low-Severity Hazards</span>
             <span class="badge badge-low">Low</span>
           </div>
           <div class="kpi-value" id="kpi-low-risk">--</div>
@@ -209,7 +209,7 @@
                 <th>HAZARD ID</th>
                 <th>HAZARD TYPE</th>
                 <th>DETECTION CONFIDENCE</th>
-                <th>PHYSICAL SEVERITY</th>
+                <th>ESTIMATED SEVERITY</th>
                 <th>RISK SCORE</th>
                 <th>COORDINATES</th>
                 <th>SOURCE</th>
@@ -248,6 +248,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
